@@ -132,3 +132,28 @@ IOT Anomaly Detection Project/
 ├── requirements.txt
 ├── README.md
 └── .venv/
+```
+## Visualizations
+
+### Feature Importance (Random Forest)
+
+This chart shows which sensor readings contributed most to machine failure prediction. Torque, rotational speed, and tool wear were the strongest predictors, indicating that mechanical stress and component degradation are the most influential factors.
+
+<img width="630" height="470" alt="FeaturesVSImportance" src="https://github.com/user-attachments/assets/39cd0f93-a3eb-446f-9da9-1de0b1b95308" />
+
+---
+
+### Failure Distribution: Torque vs Tool Wear
+
+This scatter plot illustrates how machine failures are distributed with respect to torque and tool wear. Failure instances are more concentrated at higher torque levels and greater tool wear, supporting the predictive maintenance hypothesis.
+
+<img width="578" height="432" alt="MachineFailure_wrt_torque and total_wear" src="https://github.com/user-attachments/assets/4d373eee-669a-4ef8-a78d-ae387c945924" />
+
+---
+
+### Model Performance Comparison (F1-Score)
+
+This chart compares the F1-scores of all implemented models. The Random Forest classifier significantly outperformed the unsupervised anomaly detection methods, demonstrating the advantage of supervised learning when labeled failure data is available.
+
+<img width="652" height="455" alt="ModelPerformances" src="https://github.com/user-attachments/assets/edac1d52-7829-43c4-a89e-8b183c2225c3" />
+
