@@ -62,16 +62,12 @@ flag = 0
 #Prediction column
 
 if st.button("Predict Machine Failure"):
-    prediction = model.predict(ip_df)[0]
-    probablities = model.predict_proba(ip_df)[0]
-    failure_prob = probablities[1]
+    failure_prob = model.predict_proba(ip_df)[0][1]
     st.subheader("Result of prediction")
-    if(prediction == 1):
-        st.error("Machine has a high probablity of failure")
-        flag = 1 
-    else: 
-        st.success("Machine is operating properly")
-    st.write("Probablity of Machine Failing ", failure_prob)
-    if(flag==1):
+    if failure_prob >= 0.3:
+        st.error("Machine has a high probability of failure")
         st.write("Please check your machine!!")
+    else:
+        st.success("Machine is operating properly")
+    st.write("Probability of machine failing:", round(failure_prob, 2))
 
