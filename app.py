@@ -1,6 +1,19 @@
 import streamlit as st 
 import joblib 
 import pandas as pd
+import numpy as np
+
+# Decision threshold chosen by cross-validation in Model_training.ipynb
+FAILURE_THRESHOLD = 0.35
+PORTFOLIO_URL = "https://anshumankulkarni.vercel.app/"
+
+# Link back to the portfolio site (black and green button in the sidebar)
+st.sidebar.markdown(
+    f'''<a href="{PORTFOLIO_URL}" target="_blank" style="display:inline-block;
+    padding:0.6em 1.2em;background-color:#000000;color:#00FF41;border:2px solid #00FF41;
+    border-radius:8px;text-decoration:none;font-weight:600;">Go back to the system</a>''',
+    unsafe_allow_html=True,
+)
 st.title("Industrial IOT Anomaly Predictive Maintainance Dashboard")
 st.write("This application predicts machine failure using a Random Forest Model")
 model = joblib.load('RandomForestModel.pkl')
@@ -50,7 +63,11 @@ input_data = {
     'Tool wear [min]': tool_wear,
     'Type_H': type_h,
     'Type_L': type_l,
-    'Type_M': type_m
+    'Type_M': type_m,
+    # Engineered features, computed the same way as in Model_training.ipynb
+    'Power [W]': torque * rot_speed * 2 * np.pi / 60,
+    'Temp diff [K]': process_temp - air_temp,
+    'Strain [Nm min]': torque * tool_wear,
 }
 #Convert to df
 ip_df = pd.DataFrame([input_data])
@@ -64,7 +81,7 @@ flag = 0
 if st.button("Predict Machine Failure"):
     failure_prob = model.predict_proba(ip_df)[0][1]
     st.subheader("Result of prediction")
-    if failure_prob >= 0.3:
+    if failure_prob >= FAILURE_THRESHOLD:
         st.error("Machine has a high probability of failure")
         st.write("Please check your machine!!")
     else:

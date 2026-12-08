@@ -33,6 +33,7 @@ This project uses the AI4I 2020 Predictive Maintenance dataset to:
 - Rotational speed [rpm]
 - Torque [Nm]
 - Tool wear [min]
+- Engineered: Power [W] (torque × speed), Temp diff [K] (process − air), Strain (torque × tool wear)
 
 ### Target Variable
 
@@ -76,11 +77,12 @@ This project uses the AI4I 2020 Predictive Maintenance dataset to:
 |------|------|-------------------:|----------------:|---------:|
 | Isolation Forest | Unsupervised | 0.15 | 0.15 | 0.15 |
 | One-Class SVM | Unsupervised | 0.06 | 0.94 | 0.12 |
-| Random Forest | Supervised | 0.56 | 0.87 | 0.68 |
+| HistGradientBoosting | Supervised | 0.92 | 0.82 | 0.87 |
+| Random Forest (threshold 0.35) | Supervised | 0.95 | 0.82 | 0.88 |
 
 ### Final Model Selection
 
-The Random Forest classifier was selected as the final model because it provided the best balance between precision and recall and achieved the highest F1-score for machine failure detection.
+The Random Forest classifier was selected as the final model because it provided the best balance between precision and recall and achieved the highest F1-score for machine failure detection. It uses a stratified 80/20 split, balanced class weights, and a 0.35 decision threshold chosen by 5-fold cross-validation on the training set.
 
 ---
 
